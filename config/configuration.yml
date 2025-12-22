@@ -12,7 +12,7 @@ compiler:
     - 14
 tools:
   iwyu: 19 # release only for clang 19
-  cmake: 3.31.6
+  cmake: 4.2.0
 libs:
   fmt:
     name: FMT
