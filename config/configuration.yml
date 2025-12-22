@@ -3,15 +3,17 @@ compiler:
     17: 12
     18: 12
     19: 14
+    20: 15
+    21: 15
   gcc:
-    - 9
     - 10
     - 11
     - 12
     - 13
     - 14
+    - 15
 tools:
-  iwyu: 19 # release only for clang 19
+  iwyu: 21 # release only for clang 21
   cmake: 4.2.0
 libs:
   fmt:
