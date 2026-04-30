@@ -16,8 +16,8 @@ docker-compose up -d
 
 | Compiler | Version |
 |----------|---------|
-| Clang | 19 |
-| Gcc | 14 |
+| Clang | 17<br/>18<br/>19<br/>21<br/>22 |
+| Gcc | 12<br/>14<br/>15 |
 
 ## Libraries
 
@@ -31,8 +31,8 @@ docker-compose up -d
 | [ googletest ](https://github.com/google/googletest.git) | v1.17.0 | header-only | Googletest unit test framework |
 | [ hfsm2 ](https://github.com/andrew-gresyk/HFSM2.git) | 2.5.2 | header-only | Hierarchy Finite State Machine |
 | [ nlohman JSON ](https://github.com/nlohmann/json.git) | v3.12.0 | header-only | Modern C++ JSON |
-| [ spdlog ](https://github.com/gabime/spdlog.git) | v1.15.3 | header-only | Modern logger using fmt library |
-| [ benchmark ](https://github.com/google/benchmark.git) | v1.9.4 | static | A library to benchmark code snippets, similar to unit tests. |
+| [ spdlog ](https://github.com/gabime/spdlog.git) | v1.17.0 | header-only | Modern logger using fmt library |
+| [ benchmark ](https://github.com/google/benchmark.git) | v1.9.5 | static | A library to benchmark code snippets, similar to unit tests. |
 | [ cthash ](https://github.com/hanickadot/cthash.git) | main | header-only | This library is constexpr implementation of SHA-2, SHA-3, and xxhash family of hashes. |
 | [ magicenum ](https://github.com/Neargye/magic_enum.git) | v0.9.7 | header-only | Header-only C++17 library provides static reflection for enums, work with any enum type without any macro or boilerplate code. |
 | [ spy ](https://github.com/jfalcou/spy.git) | 2.0.0 | header-only | Detection and versioning of operating systems, compilers, architecture and other element are traditionally done using preprocessor macros. |
@@ -43,6 +43,6 @@ docker-compose up -d
 | Name | Version |
 |----------|---------|
 | iwyu | 19 |
-| cmake | 3.31.6 |
+| cmake | 4.3.2 |
 
 ## To-Do
