@@ -25,7 +25,7 @@ libs:
     description: A modern state machine library
     url: https://github.com/boost-ext/sml.git
     versions:
-      - 1.1.13
+      - v1.1.13
   catch2:
     name: Catch2
     description: A modern unit test framework
