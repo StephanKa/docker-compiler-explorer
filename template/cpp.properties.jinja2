@@ -2,6 +2,10 @@
 compilers=&gcc:&clang
 
 group.gcc.compilers=g{{ gcc | join(':g')}}:gdefault
+group.gcc.instructionSet=amd64
+group.gcc.baseName=x86-64 gcc
+group.gcc.supportsBinaryObject=true
+group.gcc.supportsExecute=true
 {% for version in gcc %}
 compiler.g{{ version }}.exe=/usr/bin/g++-{{ version }}
 compiler.g{{ version }}.name=GCC {{ version }} x86
@@ -14,11 +18,16 @@ compiler.gdefault.name=GCC default ({{ version }})
 group.clang.compilers=clang{{ clang.keys() | join(':clang')}}:clangdefault
 group.clang.intelAsm=-mllvm --x86-asm-syntax=intel
 group.clang.compilerType=clang
+group.clang.instructionSet=amd64
+group.clang.baseName=x86-64 clang
+group.clang.supportsBinaryObject=true
+group.clang.supportsExecute=true
+group.clang.unwiseOptions=-march=native
 {% for version, toolchain in clang.items() %}
 compiler.clang{{ version }}.exe=/usr/bin/clang++-{{ version }}
 compiler.clang{{ version }}.name=Clang {{ version }} x86
-compiler.clang{{ version }}.options=-std=c++17 -Wall -Wextra -Wshadow -O3 -m32 -march=i386
-compiler.clang{{ version }}.options={% if toolchain %}--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/{{ toolchain }}{% else %}--gcc-toolchain=/usr{% endif %}
+compiler.clang{{ version }}.options=-std=c++20 -Wall -Wextra -Wshadow -O3 {% if toolchain %}--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/{{ toolchain }}{% else %}--gcc-toolchain=/usr{% endif %}
+compiler.clang{{ version }}.ldPath=${exePath}/../lib|${exePath}/../lib/x86_64-linux-gnu
 
 tools.clangtidy{{ version }}.exe=/usr/bin/clang-tidy-{{ version }}
 tools.clangtidy{{ version }}.name=clang-tidy {{ version }}
@@ -101,7 +110,7 @@ tools.iwyu.class=compiler-dropin-tool
 libs={{ libraries | join(":") }}
 
 {% for lib in libraries %}
-libs.{{ lib }}.name={{ lib }}
+libs.{{ lib }}.name={{ libraries[lib].name if 'name' in libraries[lib] else lib }}
 {% if 'staticliblink' in libraries[lib] -%}
 libs.{{ lib }}.staticliblink={{ libraries[lib].staticliblink }}
 {%- endif %}

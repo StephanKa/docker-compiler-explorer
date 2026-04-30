@@ -38,12 +38,12 @@ if __name__ == '__main__':
 
     for version in args.versions:
         os.chdir(WHOLE_LIB_PATH)
-        subprocess.call(['git', 'clone', '--single-branch', '--branch', f'{version}', f'{git_repo}', f'{version}'])
+        subprocess.run(['git', 'clone', '--single-branch', '--branch', f'{version}', f'{git_repo}', f'{version}'], check=True)
         if args.install_lib:
             version_path = f'{WHOLE_LIB_PATH}/{version}'
             os.makedirs(f'{version_path}/build', exist_ok=True)
             os.makedirs(f'{version_path}/lib', exist_ok=True)
             os.chdir(f'{version_path}/build')
-            subprocess.call(['cmake', '-DCMAKE_POSITION_INDEPENDENT_CODE=TRUE', f'-DCMAKE_INSTALL_PREFIX={version_path}/lib', '-DCMAKE_BUILD_TYPE=Debug','..'])
-            subprocess.call(['make', 'install'])
-            subprocess.call(['rm', '-rf', f'{version_path}/build'])
+            subprocess.run(['cmake', '-DCMAKE_POSITION_INDEPENDENT_CODE=TRUE', f'-DCMAKE_INSTALL_PREFIX={version_path}/lib', '-DCMAKE_BUILD_TYPE=Debug', '..'], check=True)
+            subprocess.run(['make', 'install'], check=True)
+            subprocess.run(['rm', '-rf', f'{version_path}/build'], check=True)

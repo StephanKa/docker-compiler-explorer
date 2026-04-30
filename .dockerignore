@@ -1,0 +1,8 @@
+.git
+.pre-commit-config.yaml
+venv/
+template/
+config/
+requirements.txt
+README.md
+*.md

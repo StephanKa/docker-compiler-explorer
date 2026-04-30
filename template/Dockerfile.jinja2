@@ -29,13 +29,14 @@ RUN echo "*** Installing C++ Compilers ***" \
 RUN echo "*** Installing Compiler Explorer ***" \
     && DEBIAN_FRONTEND=noninteractive apt-get update \
     && apt-get install -y curl \
-    && curl -sL https://deb.nodesource.com/setup_20.x | bash - \
+    && curl -sL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y \
        ca-certificates \
        nodejs \
        make \
        gcc \
        g++ \
+       rsync \
        git \
        python3 \
     && apt-get autoremove --purge -y \
@@ -45,7 +46,7 @@ RUN echo "*** Installing Compiler Explorer ***" \
     && cd /compiler-explorer \
     && echo "Add missing dependencies" \
     && npm i @sentry/node \
-    && npm run webpack
+    && make prebuild
 
 {% if 'cmake' in tools.keys() %}
 RUN mkdir -p /tools/cmake && cd /tools/cmake \
@@ -66,7 +67,7 @@ RUN echo "*** Install libs ***" \
 {% for tool, version in tools.items() %}
 {%- if 'iwyu' == tool %}
 RUN mkdir iwyu && cd iwyu \
-    && apt install libclang-{{ version }}-dev \
+    && apt-get install -y libclang-{{ version }}-dev \
     && git clone --branch clang_{{ version }} https://github.com/include-what-you-use/include-what-you-use.git \
     && mkdir build && cd build \
     && cmake -G "Ninja" -DCMAKE_PREFIX_PATH=/usr/lib/llvm-{{ version }} ../include-what-you-use \

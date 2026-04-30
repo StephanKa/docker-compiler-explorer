@@ -4,7 +4,7 @@ readonly DEBIAN_PACKAGES="${1}"
 readonly CLANG_PACKAGES="${2}"
 
 DEBIAN_FRONTEND=noninteractive
-add-apt-repository -y ppa:ubuntu-toolchain-r/test \
+add-apt-repository -y ppa:ubuntu-toolchain-r/test
 apt-get update
 
 echo "Installing ${DEBIAN_PACKAGES}"
@@ -16,8 +16,8 @@ chmod +x /tmp/llvm.sh
 echo "Installing ${CLANG_PACKAGES}"
 for version in ${CLANG_PACKAGES}
 do
-    /tmp/llvm.sh $version
-    apt install clang-tidy-$version clang-format-$version
+    /tmp/llvm.sh $version all
+    apt-get install -y clang-tidy-$version clang-format-$version clang-query-$version
 done
 
 apt-get autoremove --purge -y

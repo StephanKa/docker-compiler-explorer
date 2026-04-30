@@ -9,7 +9,7 @@ git clone https://github.com/StephanKa/docker-compiler-explorer
 cd docker-compiler-explorer
 pip3 install -r requirements.txt
 python3 scripts/generator.py
-docker-compse up -d
+docker-compose up -d
 ```
 
 ## Compiler & Version
@@ -25,7 +25,7 @@ docker-compse up -d
 | Library | Version | Type | Description |
 |----------|---------|-----|-----|
 {%- for lib in libraries %}
-| [{% if 'name' in libraries[lib] %} {{ libraries[lib].name }} {% else %} {{ lib }} {% endif %}]({{ libraries[lib].url }}) | {{ libraries[lib].versions | join('<br/>') }} | {% if 'staticliblink' in libraries[lib] %}static{% else %}header-onldy{% endif %} | {{ libraries[lib].description }} |
+| [{% if 'name' in libraries[lib] %} {{ libraries[lib].name }} {% else %} {{ lib }} {% endif %}]({{ libraries[lib].url }}) | {{ libraries[lib].versions | join('<br/>') }} | {% if 'staticliblink' in libraries[lib] %}static{% else %}header-only{% endif %} | {{ libraries[lib].description }} |
 {%- endfor %}
 
 ## Tools
