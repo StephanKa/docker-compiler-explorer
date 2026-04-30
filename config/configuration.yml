@@ -10,7 +10,7 @@ compiler:
     - 14
     - 15
 tools:
-  iwyu: 19 # release only for clang 19
+  iwyu: 21 # release only for clang 21
   cmake: 4.3.2
 libs:
   fmt:
