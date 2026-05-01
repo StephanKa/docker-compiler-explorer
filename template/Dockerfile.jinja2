@@ -48,8 +48,8 @@ RUN echo "*** Installing Compiler Explorer ***" \
        g++ \
        rsync \
        git \
-       rsync \
        python3 \
+       file \
     && apt-get autoremove --purge -y \
     && apt-get autoclean -y \
     && rm -rf /var/cache/apt/* /tmp/* \
