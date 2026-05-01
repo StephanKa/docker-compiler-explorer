@@ -7,10 +7,19 @@
 ```bash
 git clone https://github.com/StephanKa/docker-compiler-explorer
 cd docker-compiler-explorer
-pip3 install -r requirements.txt
-python3 scripts/generator.py
+uv venv
+uv pip install -r requirements.txt
+uv run python3 scripts/generator.py
 docker-compose up -d
 ```
+
+> [uv](https://docs.astral.sh/uv/) must be installed. If not, install it first:
+> ```bash
+> # macOS / Linux
+> curl -LsSf https://astral.sh/uv/install.sh | sh
+> # Windows
+> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+> ```
 
 ## Compiler & Version
 

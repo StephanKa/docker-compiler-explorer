@@ -7,10 +7,19 @@
 ```bash
 git clone https://github.com/StephanKa/docker-compiler-explorer
 cd docker-compiler-explorer
-pip3 install -r requirements.txt
-python3 scripts/generator.py
+uv venv
+uv pip install -r requirements.txt
+uv run python3 scripts/generator.py
 docker-compose up -d
 ```
+
+> [uv](https://docs.astral.sh/uv/) must be installed. If not, install it first:
+> ```bash
+> # macOS / Linux
+> curl -LsSf https://astral.sh/uv/install.sh | sh
+> # Windows
+> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+> ```
 
 ## Compiler & Version
 
@@ -24,7 +33,7 @@ docker-compose up -d
 | Library | Version | Type | Description |
 |----------|---------|-----|-----|
 | [ FMT ](https://github.com/fmtlib/fmt.git) | 12.1.0 | static | A modern formatting library |
-| [ Boost SML ](https://github.com/boost-ext/sml.git) | 1.1.13 | header-only | A modern state machine library |
+| [ Boost SML ](https://github.com/boost-ext/sml.git) | v1.1.13 | header-only | A modern state machine library |
 | [ Catch2 ](https://github.com/catchorg/Catch2.git) | v3.14.0 | header-only | A modern unit test framework |
 | [ CTRE ](https://github.com/hanickadot/compile-time-regular-expressions.git) | v3.10.0 | header-only | Compile-time regular expressions |
 | [ expected_lite ](https://github.com/martinmoene/expected-lite.git) | v0.8.0 | header-only | expected_lite |
@@ -42,7 +51,7 @@ docker-compose up -d
 
 | Name | Version |
 |----------|---------|
-| iwyu | 19 |
+| iwyu | 21 |
 | cmake | 4.3.2 |
 
 ## To-Do
