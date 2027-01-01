@@ -44,6 +44,6 @@ if __name__ == '__main__':
             os.makedirs(f'{version_path}/build', exist_ok=True)
             os.makedirs(f'{version_path}/lib', exist_ok=True)
             os.chdir(f'{version_path}/build')
-            subprocess.run(['cmake', '-DCMAKE_POSITION_INDEPENDENT_CODE=TRUE', f'-DCMAKE_INSTALL_PREFIX={version_path}/lib', '-DCMAKE_BUILD_TYPE=Debug', '..'], check=True)
+            subprocess.run(['cmake', '-DCMAKE_POSITION_INDEPENDENT_CODE=TRUE', f'-DCMAKE_INSTALL_PREFIX={version_path}/lib', '-DCMAKE_BUILD_TYPE=Debug', '-DBUILD_TESTING=OFF', '-DBENCHMARK_ENABLE_TESTING=OFF', '-DBENCHMARK_ENABLE_GTEST_TESTS=OFF', '..'], check=True)
             subprocess.run(['make', 'install'], check=True)
             subprocess.run(['rm', '-rf', f'{version_path}/build'], check=True)
