@@ -10,6 +10,9 @@ compiler:
     - 14
     - 15
     - 16
+compiler_explorer:
+  url: https://github.com/compiler-explorer/compiler-explorer.git
+  branch: main
 tools:
   iwyu: 23 # latest release supports clang 23
   cmake: 4.5.2

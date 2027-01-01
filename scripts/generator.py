@@ -19,7 +19,7 @@ def main():
     # generate Dockerfile
     template = env.get_template('Dockerfile.jinja2')
     output = template.render(gcc=data_loaded['compiler']['gcc'], clang=data_loaded['compiler']['clang'], libraries=data_loaded['libs'],
-                             tools=data_loaded['tools'])
+                             tools=data_loaded['tools'], compiler_explorer=data_loaded['compiler_explorer'])
 
     generated_dir = BASE_DIR / 'generated'
     if not generated_dir.exists():
@@ -38,7 +38,8 @@ def main():
         f.write(output)
 
     template = env.get_template('README.md.jinja2')
-    output = template.render(compiler=data_loaded['compiler'], libraries=data_loaded['libs'], tools=data_loaded['tools'])
+    output = template.render(compiler=data_loaded['compiler'], libraries=data_loaded['libs'], tools=data_loaded['tools'],
+                             compiler_explorer=data_loaded['compiler_explorer'])
 
     with open(BASE_DIR / 'README.md', 'w') as f:
         f.write(output)

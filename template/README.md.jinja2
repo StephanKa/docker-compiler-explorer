@@ -21,6 +21,10 @@ docker-compose up -d
 > powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 > ```
 
+## Compiler Explorer source
+
+Set `compiler_explorer.url` in `config/configuration.yml` to use a fork. Set `compiler_explorer.branch` to select a branch; leave it empty to use the repository's default branch.
+
 ## Compiler & Version
 
 | Compiler | Version |
