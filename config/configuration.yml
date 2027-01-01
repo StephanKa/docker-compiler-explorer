@@ -75,7 +75,7 @@ libs:
     url: https://github.com/google/benchmark.git
     staticliblink: benchmark
     versions:
-      - v1.10.0
+      - v1.9.5
   cthash:
     description: This library is constexpr implementation of SHA-2, SHA-3, and xxhash family of hashes.
     url: https://github.com/hanickadot/cthash.git
