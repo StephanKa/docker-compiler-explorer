@@ -25,33 +25,33 @@ docker-compose up -d
 
 | Compiler | Version |
 |----------|---------|
-| Clang | 17<br/>18<br/>19<br/>21<br/>22 |
-| Gcc | 12<br/>14<br/>15 |
+| Clang | 17<br/>18<br/>19<br/>21<br/>22<br/>23 |
+| Gcc | 14<br/>15<br/>16 |
 
 ## Libraries
 
 | Library | Version | Type | Description |
 |----------|---------|-----|-----|
-| [ FMT ](https://github.com/fmtlib/fmt.git) | 12.1.0 | static | A modern formatting library |
-| [ Boost SML ](https://github.com/boost-ext/sml.git) | v1.1.13 | header-only | A modern state machine library |
-| [ Catch2 ](https://github.com/catchorg/Catch2.git) | v3.14.0 | header-only | A modern unit test framework |
-| [ CTRE ](https://github.com/hanickadot/compile-time-regular-expressions.git) | v3.10.0 | header-only | Compile-time regular expressions |
-| [ expected_lite ](https://github.com/martinmoene/expected-lite.git) | v0.8.0 | header-only | expected_lite |
-| [ googletest ](https://github.com/google/googletest.git) | v1.17.0 | header-only | Googletest unit test framework |
-| [ hfsm2 ](https://github.com/andrew-gresyk/HFSM2.git) | 2.5.2 | header-only | Hierarchy Finite State Machine |
+| [ FMT ](https://github.com/fmtlib/fmt.git) | 12.2.1 | static | A modern formatting library |
+| [ Boost SML ](https://github.com/boost-ext/sml.git) | v1.2.0 | header-only | A modern state machine library |
+| [ Catch2 ](https://github.com/catchorg/Catch2.git) | v3.16.1 | header-only | A modern unit test framework |
+| [ CTRE ](https://github.com/hanickadot/compile-time-regular-expressions.git) | v3.11.0 | header-only | Compile-time regular expressions |
+| [ expected_lite ](https://github.com/martinmoene/expected-lite.git) | v0.10.0 | header-only | expected_lite |
+| [ googletest ](https://github.com/google/googletest.git) | v1.18.0 | header-only | Googletest unit test framework |
+| [ hfsm2 ](https://github.com/andrew-gresyk/HFSM2.git) | 2.12.1 | header-only | Hierarchy Finite State Machine |
 | [ nlohman JSON ](https://github.com/nlohmann/json.git) | v3.12.0 | header-only | Modern C++ JSON |
 | [ spdlog ](https://github.com/gabime/spdlog.git) | v1.17.0 | header-only | Modern logger using fmt library |
-| [ benchmark ](https://github.com/google/benchmark.git) | v1.9.5 | static | A library to benchmark code snippets, similar to unit tests. |
+| [ benchmark ](https://github.com/google/benchmark.git) | v1.10.0 | static | A library to benchmark code snippets, similar to unit tests. |
 | [ cthash ](https://github.com/hanickadot/cthash.git) | main | header-only | This library is constexpr implementation of SHA-2, SHA-3, and xxhash family of hashes. |
-| [ magicenum ](https://github.com/Neargye/magic_enum.git) | v0.9.7 | header-only | Header-only C++17 library provides static reflection for enums, work with any enum type without any macro or boilerplate code. |
-| [ spy ](https://github.com/jfalcou/spy.git) | 2.0.0 | header-only | Detection and versioning of operating systems, compilers, architecture and other element are traditionally done using preprocessor macros. |
+| [ magicenum ](https://github.com/Neargye/magic_enum.git) | v0.10.0 | header-only | Header-only C++17 library provides static reflection for enums, work with any enum type without any macro or boilerplate code. |
+| [ spy ](https://github.com/jfalcou/spy.git) | 4.0.0 | header-only | Detection and versioning of operating systems, compilers, architecture and other element are traditionally done using preprocessor macros. |
 | [ expected ](https://github.com/TartanLlama/expected.git) | v1.3.1 | header-only | Single header implementation of std::expected with functional-style extensions. |
 
 ## Tools
 
 | Name | Version |
 |----------|---------|
-| iwyu | 21 |
-| cmake | 4.3.2 |
+| iwyu | 23 |
+| cmake | 4.5.2 |
 
 ## To-Do
