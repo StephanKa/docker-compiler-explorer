@@ -1,7 +1,7 @@
 # Default settings for C++
 compilers=&gcc:&clang
 
-group.gcc.compilers=g{{ gcc | join(':g')}}:gdefault
+group.gcc.compilers=g{{ gcc | join(':g')}}:gdefault:g{{ gcc[-1] }}optremarks:g{{ gcc[-1] }}asan:g{{ gcc[-1] }}ubsan:g{{ gcc[-1] }}tsan
 group.gcc.instructionSet=amd64
 group.gcc.baseName=x86-64 gcc
 group.gcc.supportsBinaryObject=true
@@ -15,7 +15,7 @@ compiler.gdefault.name=GCC default ({{ version }})
 {%- endif %}
 {%- endfor %}
 
-group.clang.compilers=clang{{ clang.keys() | join(':clang')}}:clangdefault
+group.clang.compilers=clang{{ clang.keys() | join(':clang')}}:clangdefault:clang{{ clang.keys() | list | last }}optremarks:clang{{ clang.keys() | list | last }}asan:clang{{ clang.keys() | list | last }}ubsan:clang{{ clang.keys() | list | last }}tsan
 group.clang.intelAsm=-mllvm --x86-asm-syntax=intel
 group.clang.compilerType=clang
 group.clang.instructionSet=amd64
@@ -54,8 +54,33 @@ tools.clangtidydefault.name=clang-tidy {{ version }} (default)
 tools.clangtidydefault.type=independent
 tools.clangtidydefault.class=clang-tidy-tool
 tools.clangtidydefault.stdinHint=disabled
+compiler.clang{{ version }}optremarks.exe=/usr/bin/clang++-{{ version }}
+compiler.clang{{ version }}optremarks.name=Clang {{ version }} (optimization remarks)
+compiler.clang{{ version }}optremarks.options=-std=c++20 -Wall -Wextra -Wshadow -O3 {% if toolchain %}--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/{{ toolchain }}{% else %}--gcc-toolchain=/usr{% endif %} -Rpass=.* -Rpass-missed=.* -Rpass-analysis=.*
+compiler.clang{{ version }}asan.exe=/usr/bin/clang++-{{ version }}
+compiler.clang{{ version }}asan.name=Clang {{ version }} (AddressSanitizer)
+compiler.clang{{ version }}asan.options=-std=c++20 -Wall -Wextra -Wshadow -O1 -g -fsanitize=address -fno-omit-frame-pointer {% if toolchain %}--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/{{ toolchain }}{% else %}--gcc-toolchain=/usr{% endif %}
+compiler.clang{{ version }}ubsan.exe=/usr/bin/clang++-{{ version }}
+compiler.clang{{ version }}ubsan.name=Clang {{ version }} (UndefinedBehaviorSanitizer)
+compiler.clang{{ version }}ubsan.options=-std=c++20 -Wall -Wextra -Wshadow -O1 -g -fsanitize=undefined -fno-sanitize-recover=all {% if toolchain %}--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/{{ toolchain }}{% else %}--gcc-toolchain=/usr{% endif %}
+compiler.clang{{ version }}tsan.exe=/usr/bin/clang++-{{ version }}
+compiler.clang{{ version }}tsan.name=Clang {{ version }} (ThreadSanitizer)
+compiler.clang{{ version }}tsan.options=-std=c++20 -Wall -Wextra -Wshadow -O1 -g -fsanitize=thread -fno-omit-frame-pointer {% if toolchain %}--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/{{ toolchain }}{% else %}--gcc-toolchain=/usr{% endif %}
 {%- endif %}
 {%- endfor %}
+
+compiler.g{{ gcc[-1] }}optremarks.exe=/usr/bin/g++-{{ gcc[-1] }}
+compiler.g{{ gcc[-1] }}optremarks.name=GCC {{ gcc[-1] }} (optimization remarks)
+compiler.g{{ gcc[-1] }}optremarks.options=-std=c++20 -O3 -fopt-info-all
+compiler.g{{ gcc[-1] }}asan.exe=/usr/bin/g++-{{ gcc[-1] }}
+compiler.g{{ gcc[-1] }}asan.name=GCC {{ gcc[-1] }} (AddressSanitizer)
+compiler.g{{ gcc[-1] }}asan.options=-std=c++20 -O1 -g -fsanitize=address -fno-omit-frame-pointer
+compiler.g{{ gcc[-1] }}ubsan.exe=/usr/bin/g++-{{ gcc[-1] }}
+compiler.g{{ gcc[-1] }}ubsan.name=GCC {{ gcc[-1] }} (UndefinedBehaviorSanitizer)
+compiler.g{{ gcc[-1] }}ubsan.options=-std=c++20 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all
+compiler.g{{ gcc[-1] }}tsan.exe=/usr/bin/g++-{{ gcc[-1] }}
+compiler.g{{ gcc[-1] }}tsan.name=GCC {{ gcc[-1] }} (ThreadSanitizer)
+compiler.g{{ gcc[-1] }}tsan.options=-std=c++20 -O1 -g -fsanitize=thread -fno-omit-frame-pointer
 
 defaultCompiler=gdefault
 postProcess=
@@ -104,6 +129,21 @@ tools.iwyu.exe=/usr/local/bin/include-what-you-use
 tools.iwyu.name=include-what-you-use
 tools.iwyu.type=independent
 tools.iwyu.class=compiler-dropin-tool
+{% endif %}
+{% if 'cppcheck' in tools.keys() %}
+tools.cppcheck.exe=/usr/bin/cppcheck
+tools.cppcheck.name=Cppcheck
+tools.cppcheck.type=independent
+tools.cppcheck.class=base-tool
+tools.cppcheck.args=--enable=warning,style,performance,portability --std=c++20
+tools.cppcheck.stdinHint=disabled
+{% endif %}
+{% if 'llvm_mca' in tools.keys() %}
+tools.llvmmca.exe=/usr/lib/llvm-{{ tools.llvm_mca }}/bin/llvm-mca
+tools.llvmmca.name=LLVM MCA ({{ tools.llvm_mca }})
+tools.llvmmca.type=postcompilation
+tools.llvmmca.class=llvm-mca-tool
+tools.llvmmca.stdinHint=disabled
 {% endif %}
 #################################
 #################################

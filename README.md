@@ -57,5 +57,11 @@ Set `compiler_explorer.url` in `config/configuration.yml` to use a fork. Set `co
 |----------|---------|
 | iwyu | 23 |
 | cmake | 4.5.2 |
+| cppcheck | Ubuntu apt package |
+| llvm-mca | 23 |
+
+## Analysis presets
+
+Cppcheck and LLVM MCA are available in the tools menu. The latest GCC and Clang entries also have optimization-remarks and AddressSanitizer, UndefinedBehaviorSanitizer, and ThreadSanitizer presets. Optimization remarks appear in the compiler output; sanitizer presets are intended for running the compiled program.
 
 ## To-Do

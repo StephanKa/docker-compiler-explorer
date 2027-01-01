@@ -21,6 +21,7 @@ RUN echo "*** Installing compiler required packages ***" \
 
 ADD scripts/install_compilers.sh /install_compilers.sh
 ADD scripts/install_libraries.py /install_libraries.py
+ADD scripts/enable_ce_tools.py /enable_ce_tools.py
 
 RUN echo "*** Installing C++ Compilers ***" \
     && chmod +x /install_compilers.sh \
@@ -49,7 +50,7 @@ RUN echo "*** Installing Compiler Explorer ***" \
        rsync \
        git \
        python3 \
-       file \
+       file{% if 'cppcheck' in tools.keys() %} cppcheck{% endif %}{% if 'llvm_mca' in tools.keys() %} llvm-{{ tools.llvm_mca }}{% endif %} \
     && apt-get autoremove --purge -y \
     && apt-get autoclean -y \
     && rm -rf /var/cache/apt/* /tmp/* \
@@ -58,6 +59,10 @@ RUN echo "*** Installing Compiler Explorer ***" \
     && echo "Add missing dependencies" \
     && npm i @sentry/node \
     && make prebuild
+
+{% if 'cppcheck' in tools.keys() or 'llvm_mca' in tools.keys() %}
+RUN python3 /enable_ce_tools.py /compiler-explorer/etc/config{% if 'cppcheck' in tools.keys() %} cppcheck{% endif %}{% if 'llvm_mca' in tools.keys() %} llvmmca{% endif %}
+{% endif %}
 
 {% if 'cmake' in tools.keys() %}
 RUN mkdir -p /tools/cmake && cd /tools/cmake \

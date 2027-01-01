@@ -16,6 +16,8 @@ compiler_explorer:
 tools:
   iwyu: 23 # latest release supports clang 23
   cmake: 4.5.2
+  cppcheck: apt
+  llvm_mca: 23
 libs:
   fmt:
     name: FMT
